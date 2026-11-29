@@ -92,6 +92,7 @@
   .no{font:400 17px/1 "Bodoni Moda",serif;color:var(--wine);margin-right:8px;letter-spacing:0}
   .brand{display:block;font:600 9.5px/1.3 Montserrat,"Noto Sans JP",sans-serif;letter-spacing:.08em;color:var(--mute)}
   .name{display:block;font:700 13.5px/1.4 "Noto Sans JP","Hiragino Sans",sans-serif;margin-top:2px}
+  .catch{display:inline-block;font:700 11.5px/1.35 "Noto Sans JP","Hiragino Sans",sans-serif;background:var(--wine);color:#fff;padding:2px 7px;margin-bottom:5px}
   .go{display:flex;align-items:center;gap:7px;font:500 11px/1 "Zen Maru Gothic",sans-serif;color:var(--mute);white-space:nowrap}
   .arr{font-family:"Bodoni Moda",serif;font-size:16px;color:var(--ink)}
   .empty{padding:40px 20px;text-align:center;color:var(--mute);font-size:14px;line-height:1.9;display:none}
@@ -220,7 +221,7 @@ const PH = { shop: "投稿の番号・商品名を入力", tips: "キーワー�
 function render() {
   const words = q.split(/\s+/).map(norm).filter(Boolean);
   const items = DATA.items.filter(it => (!cat || view !== "shop" || it.cat === cat) &&
-    words.every(w => norm([it.no, Number(it.no), it.brand, it.name, it.cat, it.post, it.shop, ...(it.tags || [])].join(" ")).includes(w)));
+    words.every(w => norm([it.no, Number(it.no), it.brand, it.name, it.catch, it.cat, it.post, it.shop, ...(it.tags || [])].join(" ")).includes(w)));
   const tips = (DATA.tips || []).filter(t => (!cat || view !== "tips" || t.cat === cat) &&
     words.every(w => norm([t.no, t.title, t.cat, t.kind, ...(t.tags || [])].join(" ")).includes(w)));
   // 검색어가 있으면 상품·꿀팁을 함께 보여준다 (지금 탭 쪽을 위에)
@@ -241,7 +242,7 @@ function render() {
 function itemHTML(it) { return `
     <li class="item"><a href="${esc(it.url)}" target="_blank" rel="noopener${it.shop ? " sponsored" : ""}" data-id="item-${esc(it.no)}">
       <span class="thumb">${it.thumb ? `<img src="${esc(it.thumb)}" alt="" loading="lazy" width="240" height="240" onerror="this.remove()">` : ""}</span>
-      <span><span class="brand"><i class="no">${esc(it.no)}</i>${esc(it.brand)}</span><span class="name">${esc(it.name)}</span></span>
+      <span>${it.catch ? `<span class="catch">${esc(it.catch)}</span>` : ""}<span class="brand"><i class="no">${esc(it.no)}</i>${esc(it.brand)}</span><span class="name">${esc(it.name)}</span></span>
       <span class="go">${it.shop ? esc(it.shop) : "投稿"}<span class="arr">→</span></span></a></li>`; }
 
 function tipHTML(t) { return `
