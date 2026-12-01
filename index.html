@@ -294,13 +294,13 @@ fetch("products.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
   if (p) toList();
 });
 
-/* 클릭 수: GoatCounter 계정 만든 뒤 아래 주석의 스크립트 태그를 켜면 상품별로 집계된다 */
+/* 클릭 수: umako.goatcounter.com 에 상품 번호별(click-029 등)로 집계된다 */
 document.addEventListener("click", e => {
   const a = e.target.closest("a[data-id]");
   if (a && window.goatcounter && window.goatcounter.count)
     window.goatcounter.count({ path: "click-" + a.dataset.id, title: a.dataset.id, event: true });
 });
 </script>
-<!-- <script data-goatcounter="https://CODE.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script> -->
+<script data-goatcounter="https://umako.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
